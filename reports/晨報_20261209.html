@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日產業晨報 2026/12/09</title>
+<style>
+  :root {
+    --bg: #0f1117; --card: #161b27; --card2: #1c2333; --border: #2a3448;
+    --blue: #4d7cfe; --blue-dim: #2a4099; --green: #22c55e; --red: #ef4444;
+    --yellow: #eab308; --text: #e2e8f0; --muted: #8492a6; --accent: #60a5fa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system,'Helvetica Neue',Arial,sans-serif; font-size: 14px; line-height: 1.6; }
+  .header { background: linear-gradient(135deg,#0f1117 0%,#1a2540 100%); border-bottom: 2px solid var(--blue); padding: 24px 32px; }
+  .header h1 { font-size: 24px; color: var(--blue); font-weight: 700; letter-spacing: 1px; }
+  .header .meta { color: var(--muted); font-size: 12px; margin-top: 4px; line-height: 1.8; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 24px 20px; }
+  .section { margin-bottom: 32px; }
+  .section-title { font-size: 16px; font-weight: 700; color: var(--blue); border-left: 4px solid var(--blue); padding-left: 10px; margin-bottom: 16px; }
+  .signal { display: inline-block; padding: 3px 10px; border-radius: 4px; font-size: 12px; font-weight: 700; margin-left: 10px; }
+  .signal-opp { background: #14532d; color: #4ade80; border: 1px solid #22c55e; }
+  .signal-watch { background: #422006; color: #fbbf24; border: 1px solid #eab308; }
+  .signal-risk { background: #450a0a; color: #f87171; border: 1px solid #ef4444; }
+  .signal-neutral { background: #1e293b; color: #94a3b8; border: 1px solid #475569; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+  th { background: var(--card2); color: var(--muted); font-size: 12px; font-weight: 600; text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+  td { padding: 8px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:hover td { background: rgba(77,124,254,0.05); }
+  .up { color: var(--green); font-weight: 600; }
+  .down { color: var(--red); font-weight: 600; }
+  .neutral { color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin-bottom: 12px; }
+  .card-title { font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+  .news-item { padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .news-item:last-child { border-bottom: none; }
+  .news-title { font-weight: 600; color: var(--text); margin-bottom: 3px; }
+  .news-meta { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .news-summary { font-size: 13px; color: #b0bcd0; padding-left: 8px; border-left: 2px solid var(--blue-dim); }
+  .stock-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap: 12px; }
+  .stock-card { background: var(--card2); border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; }
+  .stock-name { font-weight: 700; font-size: 14px; color: var(--accent); }
+  .stock-price { font-size: 18px; font-weight: 700; margin: 4px 0; }
+  .stock-price.flat { color: var(--muted); }
+  .stock-detail { font-size: 12px; color: var(--muted); }
+  .analysis { background: rgba(77,124,254,0.06); border: 1px solid var(--blue-dim); border-radius: 6px; padding: 14px 16px; font-size: 13px; line-height: 1.75; color: #c8d5e8; margin: 12px 0; }
+  .cal-item { display: flex; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+  .cal-date { color: var(--blue); font-weight: 700; min-width: 80px; font-size: 12px; }
+  .cal-content { font-size: 13px; }
+  .cal-note { font-size: 12px; color: var(--muted); }
+  .four-dim { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+  .dim-card { background: var(--card2); border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; font-size: 12px; }
+  .dim-label { font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .dim-badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 10px; font-weight: 700; }
+  .badge-bull { background: #14532d; color: #4ade80; }
+  .badge-bear { background: #450a0a; color: #f87171; }
+  .badge-neutral { background: #1e293b; color: #94a3b8; }
+  .badge-watch { background: #422006; color: #fbbf24; }
+  .alert-note { background: #1a1f2e; border: 1px solid #3a4060; border-radius: 4px; padding: 6px 12px; font-size: 12px; color: #7a8aa0; margin-bottom: 10px; }
+  .alert-warn { background: #1e1408; border: 1px solid #6b4a00; border-radius: 4px; padding: 6px 12px; font-size: 12px; color: #c08030; margin-bottom: 10px; }
+  .alert-hot { background: #1e0a0a; border: 1px solid #7f1d1d; border-radius: 4px; padding: 6px 12px; font-size: 12px; color: #f87171; margin-bottom: 10px; }
+  details summary { cursor: pointer; font-size: 12px; color: var(--accent); margin-top: 6px; }
+  details[open] summary { color: var(--muted); }
+  details .detail-body { font-size: 12px; color: #b0bcd0; padding: 8px 0 4px 8px; line-height: 1.7; }
+  @media (max-width: 640px) { .four-dim { grid-template-columns: 1fr; } .header { padding: 20px 16px; } .container { padding: 16px; } }
+</style>
+</head>
+<body><div class="header"><h1>📊 每日產業晨報</h1><div class="meta">日期：2026/12/09（星期三） | 產出時間：08:40<br>資料基準：台股11檔「昨收」為12/08（二）台北收盤；美股8檔「昨收」為12/08（二）美東收盤。收盤價讀自 _系統/stock_data_20261209.json（08:30:15 產出，data_date 2026-12-08，狀態皆 confirmed），漲跌幅以（昨收−前一日收）÷前一日收自算，前一日收取自 stock_data_20261208.json（12/07收盤），19檔自算結果與JSON一致；NVDA −0.77%與自由財經12/9 06:32盤後報導吻合。</div></div>
+<div class="container">
+<div class="alert-hot">🔴 本報最高優先事項：<strong>今天（12/9美東）是三件事的同一天</strong>——輝達10-Q展延到期、FOMC決議（市場預期升息1碼）、AVGO盤後財報，台北12/10清晨一次揭曉；12/10（美東）再接CPI與黃仁勳赴眾議院情報委員會。台股12/8量縮止跌（+90點、成交6,299億為今年第四低量），但<strong>資金明顯「去輝達化」</strong>：昇達科+9.86%、波若威+6.28%，ABF三雄續跌、全數跌破警戒線——欣興盤後公布11月營收+71.14%創新高，今天是「好消息能否止跌」的第一個測試。</div>
+<div class="section"><div class="section-title">🇺🇸 美股頭部動態</div>
+<div class="alert-note">12/08（二）收盤：道瓊 +0.63% 收 50,738.80（終結連三跌）、S&amp;P 500 +0.48% 收 7,257.08、Nasdaq +0.84% 收 24,026.10、<strong>費半 −0.65% 收 8,933.82</strong>（大盤收紅、半導體續弱）。台積電ADR −0.93% 收 $337.64；台指期夜盤 −101點收 38,942（經濟日報 12/9 07:31）。輝達連五跌、四日累跌逾16%（自由財經 12/9 06:32）。</div>
+<table><thead><tr><th>公司</th><th>昨收（12/8）</th><th>漲跌幅</th><th>重點</th></tr></thead><tbody>
+<tr><td><strong>NVIDIA (NVDA)</strong></td><td>$129.86</td><td><span class="down">−0.77%</span></td><td>連五跌但跌幅大幅收斂。10-Q展延期限12/9；若未如期申報，Nasdaq將發缺失通知，公司須於60天內提改善計畫（Motley Fool 12/8）。另遭股東於德拉瓦州提衍生訴訟（piqmarkets 12/8）</td></tr>
+<tr><td><strong>AMD</strong></td><td>$418.96</td><td><span class="down">−2.27%</span></td><td>大盤反彈日仍收黑，AI GPU族群估值續修正；無經查證個股新聞</td></tr>
+<tr><td><strong>Intel (INTC)</strong></td><td>$55.35</td><td><span class="down">−0.52%</span></td><td>隨費半小跌；無經查證個股新聞</td></tr>
+<tr><td><strong>Broadcom (AVGO)</strong></td><td>$312.04</td><td><span class="up">+0.59%</span></td><td>財報前收紅；12/9（三）美東盤後公布FY26 Q4財報（Broadcom IR）</td></tr>
+<tr><td><strong>Lumentum (LITE)</strong></td><td>$557.22</td><td><span class="up">+0.89%</span></td><td>連兩跌後小幅反彈；無經查證個股新聞</td></tr>
+<tr><td><strong>Coherent (COHR)</strong></td><td>$230.50</td><td><span class="down">−3.54%</span></td><td>8檔中跌幅最大，與LITE背離；無經查證個股新聞</td></tr>
+<tr><td><strong>Eaton (ETN)</strong></td><td>$329.02</td><td><span class="up">+0.25%</span></td><td>連跌後止穩</td></tr>
+<tr><td><strong>GE Vernova (GEV)</strong></td><td>$739.55</td><td><span class="up">+1.11%</span></td><td>遭Redburn降評後首度反彈，幅度有限</td></tr>
+</tbody></table>
+<div class="analysis"><strong>美股對台廠今日影響評估：</strong>12/8是「等待日」：Nasdaq +0.84%但費半 −0.65%，資金回到科技股、但不回半導體。8檔中AVGO、LITE、ETN、GEV小紅，NVDA、AMD、COHR收黑——<strong>沒有任何一檔反彈超過1.2%</strong>，代表市場在12/9三件事之前不願押方向。<br><br>對台廠的訊息是：今天台股不會有美股帶來的方向，夜盤−101點、ADR −0.93%，開平盤偏弱。真正的訊號在明天清晨。值得注意的是COHR −3.54%與台股光通訊12/8大漲（波若威+6.28%）方向相反——<strong>前報的「台美背離」反過來了</strong>：12/7台股殺過頭、美股收斂；12/8台股反彈、COHR反而跌。台股光通訊的反彈是本地資金回補，不是美股帶動，持續性要打折。</div>
+</div>
+<div class="section"><div class="section-title">🇹🇼 台股大盤（12/8）</div><div class="card"><div class="card-title">📰 今日重點新聞（48小時內）</div>
+<div class="news-item"><div class="news-title">台股開低走高終止連二跌，收38,976.81漲90.53點；成交6,299.3億元為今年第四低量</div><div class="news-meta">經濟日報 2026/12/09 02:39；Yahoo股市 2026/12/08</div><div class="news-summary">盤中震盪逾千點，台積電跌10元。三大法人賣超282.1億元：外資−249.4億（連三賣）、投信−50.8億（連二賣）、自營商+18.1億；八大公股行庫買超162.8億（連三買）；外資台指期淨空單增至97,085口。</div></div>
+<div class="news-item"><div class="news-title">後市三風向：輝達財報能否準時、黃仁勳聽證會、FOMC</div><div class="news-meta">經濟日報 2026/12/09 02:39</div><div class="news-summary">投顧預估台股在38K～42K區間震盪；若財報與聽證會結果正面，一週高點上看42K。</div></div>
+<div class="news-item"><div class="news-title">台指期夜盤跌101點收38,942；台積電ADR −0.93%收$337.64</div><div class="news-meta">經濟日報 2026/12/09 07:31</div><div class="news-summary">ADR折合新台幣約2,227元，溢價4.57%。</div></div>
+</div>
+<div class="analysis">本報判斷：前報設的檢驗是「量能是否續縮、跌停家數是否減少」——<strong>兩項都過了</strong>：成交從6,606億再縮到6,299億，大盤收紅、上漲家數過半。這是賣壓暫歇的訊號，但不是止跌確認：外資仍賣249億、期貨空單增至9.7萬口，<strong>撐盤的是公股行庫（+162.8億），不是外資</strong>。國家隊護盤式的止跌，通常守得住點位、帶不出方向。<br><br>11/23以來淨值：加權至12/8為<strong>+5.9%</strong>（自算，前報+5.6%）。今天的重點不是大盤，而是族群輪動是否延續——12/8資金明顯從輝達鏈（ABF）流向非輝達鏈（衛星、光通訊），若今天持續，代表市場正在把「輝達治理風險」當成結構性折價處理，而不是一次性事件。</div>
+</div>
+<div class="section"><div class="section-title">一｜ABF 載板<span class="signal signal-risk">風險（維持；欣興跌破710、南電跌破670起漲點，三雄全數破線；欣興盤後11月營收+71.14%）</span></div><div class="card"><div class="card-title">📰 今日重點新聞</div>
+<div class="news-item"><div class="news-title">欣興11月營收197.51億元、月增4.03%、年增71.14%，續創新高；前11月累計1,717.24億元、年增43.8%</div><div class="news-meta">鉅亨網 2026/12/08 19:22；經濟日報 2026/12/08 18:40</div><div class="news-summary">公司目標今年AI營收占比60%以上：AI載板占比由去年約40%提高至60%、PCB的AI應用占比由55%～60%提高至65%～70%。</div></div>
+<div class="news-item"><div class="news-title">元大調升景碩目標價4成至630元、維持買進；高階ABF稼動率達95%、需求能見度看到2030年</div><div class="news-meta">旺得富 2026/12/08 10:26</div><div class="news-summary">元大估景碩2026／2027年營收542.4億／763.6億元。同日景碩仍收跌3.85%至500元。</div></div>
+<div class="news-item"><div class="news-title">ABF載板族群盤中重挫，類股指數跌4.29%；景碩、欣興跌幅居前，南電相對抗跌</div><div class="news-meta">CMoney 2026/12/08 09:30；TVBS 2026/12/08 11:36</div><div class="news-summary">市場人士指高階載板需求「雜音再起」、籌碼凌亂，法人與散戶同步調節；南電10:34一度翻紅。</div></div>
+</div><div class="card"><div class="card-title">🔍 產業趨勢解讀</div><div class="analysis">前報說「欣興收在710警戒線上、三缺一」——<strong>12/8欣興跌到677，三缺一補齊</strong>；南電663也跌破670的11/23起漲點，11/23以來淨值轉負（−1.0%）。更關鍵的是<strong>這是在大盤收紅、元大調升景碩目標價4成的同一天</strong>：好消息出來，股價照跌。<br><br>這是載板的核心矛盾升級版：基本面一路往上（欣興+71%、南電+89%、景碩+55%，三家11月全創新高），股價一路往下。市場不是不相信營收，而是在給「輝達客戶集中度」一個新的折價——同一天低軌衛星與光通訊大漲，代表資金沒有離開AI硬體，而是<strong>離開輝達的直接供應鏈</strong>。南電以2027年EPS計前瞻本益比已降至約11.7倍。<br><br>本報觀點：訊號維持「風險」，前報的上調條件不變（10-Q確認無重編且未擴大台灣出貨範圍＋AVGO AI ASIC指引強勁）。<strong>今天的新增檢驗</strong>：欣興在+71%營收公告後能否收紅——若營收創新高仍收黑，代表折價尚未打完，12/10的事件結果將成為唯一催化。進一步惡化條件：10-Q點名台灣特定出貨違規。</div></div>
+<div class="card"><div class="card-title">📈 個股狀況</div><div class="stock-grid">
+<div class="stock-card"><div class="stock-name">欣興 3037</div><div class="stock-price down">NT$677（−4.65%）<span style="font-size:11px;color:var(--muted);font-weight:400;"> 昨收（12/8）</span></div><div class="stock-detail">11月 +71.14% YoY（累計 +43.8%）｜跌破710警戒線；營收於收盤後公告，今日為首個反應日；11/23以來+21.3%｜前一日（12/7）收 710</div></div>
+<div class="stock-card"><div class="stock-name">景碩 3189</div><div class="stock-price down">NT$500（−3.85%）<span style="font-size:11px;color:var(--muted);font-weight:400;"> 昨收（12/8）</span></div><div class="stock-detail">11月 +55.4% YoY（累計 +37.35%）｜元大目標價調升至630元當日仍跌；守500整數關；11/23以來+7.0%｜前一日（12/7）收 520</div></div>
+<div class="stock-card"><div class="stock-name">南電 8046</div><div class="stock-price down">NT$663（−1.78%）<span style="font-size:11px;color:var(--muted);font-weight:400;"> 昨收（12/8）</span></div><div class="stock-detail">11月 +89.2% YoY（11月累計未取得，10月累計 +45.0%）｜三雄跌幅最小但跌破670起漲點；前瞻本益比約11.7倍；11/23以來−1.0%｜前一日（12/7）收 675</div></div>
+</div></div><div class="four-dim">
+<div class="dim-card"><div class="dim-label">基本面 <span class="dim-badge badge-bull">三雄全創高</span></div><div>欣興+71.14%、南電+89.2%、景碩+55.4%，11月營收全數創新高。</div><details><summary>更多說明</summary><div class="detail-body">鉅亨網 12/8 19:22（欣興）；南電、景碩沿用工商時報 12/7。高階ABF稼動率95%（旺得富 12/8）。南電2027年EPS 56.78元沿用今周刊12/2，以663元自算前瞻本益比約11.7倍。</div></details></div>
+<div class="dim-card"><div class="dim-label">消息面 <span class="dim-badge badge-watch">利多不漲</span></div><div>元大調升景碩目標價4成、欣興營收創高；但輝達10-Q與聽證會未落地。</div><details><summary>更多說明</summary><div class="detail-body">旺得富 12/8 10:26；經濟日報 12/9 02:39。10-Q展延至12/9，黃仁勳12/10（美東）赴眾議院情報委員會。</div></details></div>
+<div class="dim-card"><div class="dim-label">技術面 <span class="dim-badge badge-bear">三雄破線</span></div><div>欣興677破710、景碩500破579、南電663破670起漲點。</div><details><summary>更多說明</summary><div class="detail-body">CMoney 12/8 09:30：族群帶量長黑、短線結構轉弱。下一參考：欣興11/23收盤558、景碩467.5；南電已在起漲點之下，下一道為650整數區（高位整理中，待觀察）。</div></details></div>
+<div class="dim-card"><div class="dim-label">籌碼面 <span class="dim-badge badge-bear">法人調節</span></div><div>大盤外資連三賣249億；載板為賣壓集中族群。</div><details><summary>更多說明</summary><div class="detail-body">經濟日報 12/9 02:39；TVBS 12/8 11:36。個股法人籌碼資料因付費牆未列入。</div></details></div>
+</div><div class="card"><div class="card-title">📅 本週行事曆</div>
+<div class="cal-item"><div class="cal-date">12/9（三）</div><div><div class="cal-content">欣興營收公告後首個交易日</div><div class="cal-note">追蹤重點：+71%營收能否讓欣興收紅；南電能否站回670</div></div></div>
+<div class="cal-item"><div class="cal-date">12/10（四，台北清晨）</div><div><div class="cal-content">輝達10-Q（期限12/9美東）＋AVGO FY26 Q4財報＋FOMC</div><div class="cal-note">追蹤重點：10-Q是否如期、是否點名台灣出貨；AVGO AI ASIC營收指引</div></div></div>
+<div class="cal-item"><div class="cal-date">12/11（五，台北清晨）</div><div><div class="cal-content">黃仁勳赴眾議院情報委員會＋美國CPI（12/10美東）</div><div class="cal-note">追蹤重點：是否涉及出口管制具體措施</div></div></div>
+<div class="cal-item"><div class="cal-date">12/17（四）</div><div><div class="cal-content">商務部長盧特尼克參院銀行委員會閉門詢問</div><div class="cal-note">追蹤重點：出口管制是否具體收緊</div></div></div>
+</div><div class="card"><div class="card-title">⚡ 風險與機會</div><div class="cal-content"><strong>機會：</strong>三雄11月營收全創新高、南電前瞻本益比11.7倍且11/23以來漲幅已歸零——若12/10兩事件正面，ABF是估值回補空間最大的板塊。</div><div class="cal-content" style="margin-top:6px"><strong>風險：</strong>利多不漲是最危險的訊號；若欣興今天在營收公告後仍收黑，代表市場已開始對輝達鏈做結構性折價，而非等待事件。</div></div>
+</div>
+<div class="section"><div class="section-title">二｜低軌衛星<span class="signal signal-risk">風險（維持；昇達科+9.86%收1,615重回1,500之上但未達1,795上調條件；燿華11月營收+88.47%）</span></div><div class="card"><div class="card-title">📰 今日重點新聞</div>
+<div class="news-item"><div class="news-title">特斯拉SpaceX合併告吹，台廠低軌衛星逆勢升空：穩懋漲停、昇達科盤中漲逾8%</div><div class="news-meta">FTNN 2026/12/08 10:43</div><div class="news-summary">約10檔衛星概念股漲逾4%；昇達科盤中1,600元，收盤1,615元（+9.86%，stock_data_20261209.json）。</div></div>
+<div class="news-item"><div class="news-title">燿華11月營收19.64億元、月增17.8%、年增88.47%；前11月162.11億元、年增8.4%</div><div class="news-meta">經濟日報 2026/12/08 21:41；Yahoo股市 2026/12/08</div><div class="news-summary">公司稱主因為銷售量增加。</div></div>
+<div class="news-item"><div class="news-title">富邦調升華通目標價逾2成至285元、維持買進；估2026／2027年EPS 6.52／14.21元</div><div class="news-meta">旺得富 2026/12/08 10:26</div><div class="news-summary">同文指華通與台光電同步走強。</div></div>
+<div class="news-item"><div class="news-title">蔡明翰示警：低軌衛星「會抱到心累」，歐美真正爆發期在2028～2029年；昇達科本益比近90倍</div><div class="news-meta">旺得富 2026/12/08 11:15</div><div class="news-summary">以2026年EPS估17.76元計昇達科約89.7倍、華通約29.9倍；建議降低持股比重作為輔助配置。</div></div>
+</div><div class="card"><div class="card-title">🔍 產業趨勢解讀</div><div class="analysis">前報說合併破局後昇達科「估值沒有理由回到1,795」——12/8它漲了9.86%，收1,615。<strong>這不是本報判斷錯了，而是資金輪動的結果</strong>：在合併破局、美股收黑的同一天，衛星族群約10檔漲逾4%，唯一的解釋是資金從輝達鏈撤出後需要一個「AI但非輝達」的去處，衛星剛好是。<br><br>但要分清楚兩種上漲：<strong>華通（+3.23%收224）有基本面</strong>——富邦目標價285、前11月營收已超越去年全年；燿華11月營收+88.47%是今天的新數據，但前11月累計僅+8.4%、機構仍估今年虧損，是低基期反彈。<strong>昇達科則是純資金</strong>：以2026年EPS估17.76元計本益比約91倍，以前三季年化計約102倍，比12/7更貴，而推動它上漲的不是任何訂單。<br><br>訊號維持「風險」，因為前報的上調條件（昇達科收復1,795或台廠具體衛星訂單）都沒有達成。但板塊內的操作邏輯更清楚了：<strong>華通是唯一有估值支撐的標的，昇達科的反彈是輪動資金，持續性取決於12/10輝達事件——輝達利空出盡，資金會流回ABF，衛星反而失去買盤</strong>。</div></div>
+<div class="card"><div class="card-title">📈 個股狀況</div><div class="stock-grid">
+<div class="stock-card"><div class="stock-name">昇達科 3491</div><div class="stock-price up">NT$1,615（+9.86%）<span style="font-size:11px;color:var(--muted);font-weight:400;"> 昨收（12/8）</span></div><div class="stock-detail">11月 +21.82% YoY（累計 +58.90%）｜重回1,500之上、距1,795上調條件仍差11%；年化本益比約102倍；11/23以來+28.2%｜前一日（12/7）收 1,470</div></div>
+<div class="stock-card"><div class="stock-name">華通 2313</div><div class="stock-price up">NT$224（+3.23%）<span style="font-size:11px;color:var(--muted);font-weight:400;"> 昨收（12/8）</span></div><div class="stock-detail">11月 +22.71% YoY（累計 +15.15%）｜富邦目標價285；站穩217、守205現增價；11/23以來+45.0%（11檔最高）｜前一日（12/7）收 217</div></div>
+<div class="stock-card"><div class="stock-name">燿華 2367</div><div class="stock-price down">NT$39.70（−0.63%）<span style="font-size:11px;color:var(--muted);font-weight:400;"> 昨收（12/8）</span></div><div class="stock-detail">11月 +88.47% YoY（累計 +8.4%）｜營收於盤後公告；仍在37.5之上；11/23以來+29.3%｜前一日（12/7）收 39.95</div></div>
+</div></div><div class="four-dim">
+<div class="dim-card"><div class="dim-label">基本面 <span class="dim-badge badge-watch">華通、燿華轉強</span></div><div>燿華11月+88.47%；華通前11月已超越去年全年；昇達科YoY放緩至+21.8%。</div><details><summary>更多說明</summary><div class="detail-body">經濟日報 12/8 21:41（燿華）；旺得富 12/8（華通EPS預估）。昇達科前三季EPS 11.86元年化15.81元，以1,615元自算約102倍。</div></details></div>
+<div class="dim-card"><div class="dim-label">消息面 <span class="dim-badge badge-watch">輪動資金</span></div><div>合併破局但族群逆勢大漲；華通獲調升目標價；名嘴示警估值。</div><details><summary>更多說明</summary><div class="detail-body">FTNN 12/8 10:43；旺得富 12/8 10:26、11:15。無台廠新衛星訂單公告。</div></details></div>
+<div class="dim-card"><div class="dim-label">技術面 <span class="dim-badge badge-bull">反彈</span></div><div>昇達科收復1,500；華通站穩217；燿華守37.5。</div><details><summary>更多說明</summary><div class="detail-body">昇達科上方壓力1,620（12/4收盤）與1,795（12/3收盤）。華通205為現增價。</div></details></div>
+<div class="dim-card"><div class="dim-label">籌碼面 <span class="dim-badge badge-neutral">短線資金</span></div><div>族群普漲，屬輝達鏈撤出資金的轉進。</div><details><summary>更多說明</summary><div class="detail-body">依族群相對強弱推論。個股法人籌碼資料因付費牆未列入。</div></details></div>
+</div><div class="card"><div class="card-title">📅 本週行事曆</div>
+<div class="cal-item"><div class="cal-date">12/9（三）</div><div><div class="cal-content">昇達科大漲次日；燿華營收公告後首日</div><div class="cal-note">追蹤重點：昇達科能否站穩1,620（12/4收盤）；燿華能否站回40元</div></div></div>
+<div class="cal-item"><div class="cal-date">12/10（四，台北清晨）</div><div><div class="cal-content">輝達10-Q＋AVGO財報</div><div class="cal-note">追蹤重點：若輝達利空出盡，衛星族群的輪動買盤是否撤回ABF</div></div></div>
+</div><div class="card"><div class="card-title">⚡ 風險與機會</div><div class="cal-content"><strong>機會：</strong>華通有目標價285、30倍本益比與營收支撐，是衛星族群中唯一能在輪動結束後留下來的標的。</div><div class="cal-content" style="margin-top:6px"><strong>風險：</strong>昇達科102倍本益比的反彈沒有訂單撐腰；12/10若輝達事件正面，資金回流ABF，衛星是最先被賣的。</div></div>
+</div>
+<div class="section"><div class="section-title">三｜矽光子<span class="signal signal-risk">風險（維持；波若威+6.28%收397.5逼近401、11月營收+45.83%；華星光守304；待AVGO）</span></div><div class="card"><div class="card-title">📰 今日重點新聞</div>
+<div class="news-item"><div class="news-title">波若威11月營收3.11億元、年增45.83%（10月2.07億，月增約50%）；前11月24.24億元、年增21.05%</div><div class="news-meta">Yahoo股市（公告）2026/12/08</div><div class="news-summary">YoY由10月+11.35%大幅加速；月增率依10月公告2.07億元自算。</div></div>
+<div class="news-item"><div class="news-title">光通訊族群反彈：全新漲7.34%、聯亞漲6.31%；半導體元件族群大漲5.89%</div><div class="news-meta">CMoney 2026/12/08 10:41；CMoney 2026/12/08 11:42</div><div class="news-summary">資金集中在矽光子與CPO主流題材，部分個股漲幅溫和、並非全面追價。波若威盤中走強，收397.5元（+6.28%）。</div></div>
+<div class="news-item"><div class="news-title">美股COHR −3.54%、LITE +0.89%，光通訊龍頭分歧</div><div class="news-meta">stock_data_20261209.json；自由財經 2026/12/09 06:32</div><div class="news-summary">費半−0.65%，美股光通訊無一致方向。</div></div>
+</div><div class="card"><div class="card-title">🔍 產業趨勢解讀</div><div class="analysis">前報說「如果AVGO確認光互連需求，台股光通訊面臨補漲而非補跌」——<strong>12/8沒等AVGO就先補漲了</strong>：波若威+6.28%、聯亞+6.31%、全新+7.34%，同時美股COHR −3.54%。前報的「台美背離」方向反轉，台股光通訊在一天內從殺過頭變成跑在前面。<br><br>真正的新資訊是<strong>波若威11月營收+45.83%、月增約50%</strong>——前報設的檢驗是「YoY能否回到+20%」，結果是遠超。這讓波若威從「破線」變成「破線但基本面加速」。以前三季年化EPS計本益比約61倍，仍不便宜，但營收加速可以部分消化。華星光只漲0.48%收315，守在304之上，11月營收尚未公告。<br><br>訊號維持「風險」，原因是上調條件（華星光守304且AVGO指引正面）還差AVGO這一半。但這是四板塊中<strong>最接近上調</strong>的一個：<strong>若12/10清晨AVGO光互連指引正面、且波若威站回401，明日上調為「觀察」</strong>。反向條件：AVGO指引保守，則12/8的反彈會被視為逃命波。</div></div>
+<div class="card"><div class="card-title">📈 個股狀況</div><div class="stock-grid">
+<div class="stock-card"><div class="stock-name">波若威 3163</div><div class="stock-price up">NT$397.5（+6.28%）<span style="font-size:11px;color:var(--muted);font-weight:400;"> 昨收（12/8）</span></div><div class="stock-detail">11月 +45.83% YoY（累計 +21.05%）｜距401警戒線僅3.5元；年化本益比約61倍；11/23以來+23.4%｜前一日（12/7）收 374</div></div>
+<div class="stock-card"><div class="stock-name">華星光 4979</div><div class="stock-price up">NT$315（+0.48%）<span style="font-size:11px;color:var(--muted);font-weight:400;"> 昨收（12/8）</span></div><div class="stock-detail">10月 +75.4% YoY（累計 +31.6%）｜11月尚未公告｜守304警戒線；年化本益比約46倍；11/23以來+23.5%｜前一日（12/7）收 313.5</div></div>
+</div></div><div class="four-dim">
+<div class="dim-card"><div class="dim-label">基本面 <span class="dim-badge badge-bull">波若威加速</span></div><div>波若威11月+45.83%（10月+11.35%）；華星光10月+75.4%、11月待公告。</div><details><summary>更多說明</summary><div class="detail-body">Yahoo股市公告 12/8。前三季EPS：華星光5.19元、波若威4.92元（三立 11/28），年化本益比自算。</div></details></div>
+<div class="dim-card"><div class="dim-label">消息面 <span class="dim-badge badge-watch">台美反向</span></div><div>台股光通訊大漲；美股COHR −3.54%。</div><details><summary>更多說明</summary><div class="detail-body">CMoney 12/8 10:41；stock_data_20261209.json。48小時內無華星光個股基本面新聞。</div></details></div>
+<div class="dim-card"><div class="dim-label">技術面 <span class="dim-badge badge-watch">逼近警戒線</span></div><div>波若威397.5距401僅3.5元；華星光守304。</div><details><summary>更多說明</summary><div class="detail-body">警戒線（12/2收盤）：波若威401、華星光304。下檔參考：波若威11/23收盤322、華星光255。</div></details></div>
+<div class="dim-card"><div class="dim-label">籌碼面 <span class="dim-badge badge-neutral">本地回補</span></div><div>反彈資金集中主流題材，非全面追價。</div><details><summary>更多說明</summary><div class="detail-body">CMoney 12/8 10:41。個股法人籌碼資料因付費牆未列入。</div></details></div>
+</div><div class="card"><div class="card-title">📅 本週行事曆</div>
+<div class="cal-item"><div class="cal-date">12/9（三）</div><div><div class="cal-content">波若威營收公告後首日</div><div class="cal-note">追蹤重點：能否站回401</div></div></div>
+<div class="cal-item"><div class="cal-date">12/10（四，台北清晨）</div><div><div class="cal-content">AVGO FY26 Q4財報＋FOMC</div><div class="cal-note">追蹤重點：AVGO光互連／交換器需求指引——本板塊上調的關鍵條件</div></div></div>
+<div class="cal-item"><div class="cal-date">12/10（四）前</div><div><div class="cal-content">華星光11月營收</div><div class="cal-note">追蹤重點：能否維持+70%以上</div></div></div>
+</div><div class="card"><div class="card-title">⚡ 風險與機會</div><div class="cal-content"><strong>機會：</strong>波若威營收加速＋逼近警戒線，AVGO指引正面即可觸發上調；華星光11月營收若維持+70%，雙檔同步轉強。</div><div class="cal-content" style="margin-top:6px"><strong>風險：</strong>12/8的反彈跑在AVGO之前，若財報不如預期，這波反彈會被定義為逃命波；FOMC若鷹派，61倍本益比的波若威首當其衝。</div></div>
+</div>
+<div class="section"><div class="section-title">四｜重電<span class="signal signal-risk">風險（維持；華城−0.59%收509守500，士電、中興電+2.5%；11月營收尚未公告）</span></div><div class="card"><div class="card-title">📰 今日重點新聞</div>
+<div class="news-item"><div class="news-title">今日無 48 小時內新聞，以下為本週最新動態</div><div class="news-meta">最近動態：finchannel 2026/12/04；三立 2026/12/02</div><div class="news-summary">48小時內查無華城、士電、中興電個股新聞或台電重大標案公告；三檔11月營收尚未公告（12/10前）。最近動態沿用前報：12/4 Redburn將GEV由買進降至中立、目標價$1,200砍至$590（理由為燃氣渦輪供過於求，同時上調電網設備展望）；美國BAAJA能源許可法案兩院通過待簽署。美股12/8 GEV +1.11%、ETN +0.25%小幅止穩（stock_data_20261209.json）。</div></div>
+</div><div class="card"><div class="card-title">🔍 產業趨勢解讀</div><div class="analysis">前報的追蹤點是「華城是否守500整數關、中興電是否守132.5」——<strong>兩條都守住</strong>：華城509（−0.59%）、中興電138.5（+2.59%）、士電162（+2.53%）。在ABF續跌、大盤小漲的一天，重電是中性偏強，但沒有吃到衛星與光通訊那種輪動資金。<br><br>原因很直接：重電沒有新消息。美國端GEV與ETN只是止穩（+1.11%／+0.25%），沒有反彈；台灣端48小時內沒有任何個股或台電標案新聞。<strong>重電現在是一個「等營收」的板塊</strong>：華城10月−15.38%是整個板塊估值的最大疑慮，11月營收（12/10前）是唯一能改變判斷的資料。<br><br>訊號維持「風險」。華城以明年EPS計前瞻本益比約22.3倍。<strong>上調條件不變</strong>：華城11月營收YoY轉正，或台電新標案。士電、中興電10月YoY +16%～+18%，若11月延續，族群內部會從「華城領漲」轉為「士電、中興電接棒」。</div></div>
+<div class="card"><div class="card-title">📈 個股狀況</div><div class="stock-grid">
+<div class="stock-card"><div class="stock-name">華城 1519</div><div class="stock-price down">NT$509（−0.59%）<span style="font-size:11px;color:var(--muted);font-weight:400;"> 昨收（12/8）</span></div><div class="stock-detail">10月 −15.38% YoY（累計 −2.49%）｜11月尚未公告｜守500整數關、在532警戒線之下；前瞻本益比約22.3倍；11/23以來+19.8%｜前一日（12/7）收 512</div></div>
+<div class="stock-card"><div class="stock-name">士電 1503</div><div class="stock-price up">NT$162（+2.53%）<span style="font-size:11px;color:var(--muted);font-weight:400;"> 昨收（12/8）</span></div><div class="stock-detail">10月 +16.45% YoY（累計 +10.02%）｜11月尚未公告｜收復一半12/7跌幅；11/23以來+10.2%｜前一日（12/7）收 158</div></div>
+<div class="stock-card"><div class="stock-name">中興電 1513</div><div class="stock-price up">NT$138.5（+2.59%）<span style="font-size:11px;color:var(--muted);font-weight:400;"> 昨收（12/8）</span></div><div class="stock-detail">10月 +18.2% YoY（累計 +6.27%）｜11月尚未公告｜守132.5起漲點、拉開距離至6元；11/23以來+4.5%｜前一日（12/7）收 135</div></div>
+</div></div><div class="four-dim">
+<div class="dim-card"><div class="dim-label">基本面 <span class="dim-badge badge-watch">等營收</span></div><div>華城10月−15.38%；士電、中興電+16%～+18%；11月皆未公告。</div><details><summary>更多說明</summary><div class="detail-body">11月營收尚未公告（12/10前），沿用10月。華城明年EPS預估22.79元（CMoney 11/30），以509元自算前瞻本益比約22.3倍。</div></details></div>
+<div class="dim-card"><div class="dim-label">消息面 <span class="dim-badge badge-neutral">無催化</span></div><div>48小時內無個股或台電標案新聞；美國AI電力止穩未反彈。</div><details><summary>更多說明</summary><div class="detail-body">finchannel 12/4；三立 12/2。BAAJA仍待簽署。</div></details></div>
+<div class="dim-card"><div class="dim-label">技術面 <span class="dim-badge badge-watch">守住關卡</span></div><div>華城守500、中興電守132.5；華城仍在532之下。</div><details><summary>更多說明</summary><div class="detail-body">華城下檔支撐484、上方警戒線532；中興電起漲點132.5；士電11/23收盤147。</div></details></div>
+<div class="dim-card"><div class="dim-label">籌碼面 <span class="dim-badge badge-neutral">未獲輪動資金</span></div><div>族群小漲，資金流向衛星與光通訊而非重電。</div><details><summary>更多說明</summary><div class="detail-body">依族群相對強弱推論。個股法人籌碼資料因付費牆未列入。</div></details></div>
+</div><div class="card"><div class="card-title">📅 本週行事曆</div>
+<div class="cal-item"><div class="cal-date">12/10（四）前</div><div><div class="cal-content">華城、士電、中興電11月營收</div><div class="cal-note">追蹤重點：華城YoY能否轉正——本板塊唯一的上調條件</div></div></div>
+<div class="cal-item"><div class="cal-date">12/10（四，台北清晨）</div><div><div class="cal-content">FOMC決議</div><div class="cal-note">追蹤重點：升息後殖利率走向對資本支出題材的估值壓力</div></div></div>
+<div class="cal-item"><div class="cal-date">12月內</div><div><div class="cal-content">川普簽署BAAJA法案</div><div class="cal-note">追蹤重點：美國電網投資加速是否帶動華城對美出口</div></div></div>
+</div><div class="card"><div class="card-title">⚡ 風險與機會</div><div class="cal-content"><strong>機會：</strong>重電與輝達無業務關係，若12/10輝達事件負面，重電是AI硬體中受衝擊最小的板塊；士電、中興電守住起漲點後具防禦屬性。</div><div class="cal-content" style="margin-top:6px"><strong>風險：</strong>華城11月營收若YoY續負，22倍前瞻本益比的「訂單看到2030」敘事將被質疑營收認列時點，下檔看484。</div></div>
+</div>
+<div class="section"><div class="section-title">📋 今日總結</div>
+<div class="card"><div class="card-title">🎯 值得特別注意（優先順序）</div>
+<div class="news-item"><div class="news-title">1. 台北12/10清晨：輝達10-Q（期限12/9）＋AVGO財報＋FOMC</div><div class="news-summary">三件事決定四板塊下一步。正面情境：10-Q如期且未點名台灣出貨違規、AVGO光互連與ASIC指引強勁——矽光子明日上調「觀察」，ABF有機會止跌。負面情境：10-Q延後（Nasdaq缺失通知）或點名台灣出貨——ABF續殺，衛星與重電相對受惠。</div></div>
+<div class="news-item"><div class="news-title">2. 資金「去輝達化」：衛星、光通訊大漲，ABF利多不漲</div><div class="news-summary">昇達科+9.86%、波若威+6.28%；欣興、景碩、南電續跌且全數破線，即使景碩獲元大調升目標價4成。今天看欣興在+71%營收公告後能否收紅——收黑代表市場對輝達鏈做結構性折價。</div></div>
+<div class="news-item"><div class="news-title">3. 大盤量縮止跌，但撐盤的是公股行庫而非外資</div><div class="news-summary">成交6,299億為今年第四低量；外資連三賣249億、期貨淨空增至9.7萬口；八大行庫買超162.8億。點位守得住，方向要等事件。</div></div>
+</div>
+<table><thead><tr><th>板塊</th><th>今日訊號</th><th>核心理由</th><th>近期最重要事件</th></tr></thead><tbody>
+<tr><td><strong>ABF 載板</strong></td><td><span class="signal signal-risk" style="margin-left:0">風險（維持）</span></td><td>三雄全數破線；11月營收全創高仍跌，輝達鏈結構性折價</td><td>今日欣興營收反應；12/10輝達10-Q＋AVGO</td></tr>
+<tr><td><strong>低軌衛星</strong></td><td><span class="signal signal-risk" style="margin-left:0">風險（維持）</span></td><td>昇達科大漲屬輪動資金、未達1,795；華通獲調升目標價</td><td>12/10輝達事件後輪動資金去向</td></tr>
+<tr><td><strong>矽光子</strong></td><td><span class="signal signal-risk" style="margin-left:0">風險（維持，最接近上調）</span></td><td>波若威營收+45.83%、距401僅3.5元；華星光守304</td><td>12/10 AVGO光互連指引</td></tr>
+<tr><td><strong>重電</strong></td><td><span class="signal signal-risk" style="margin-left:0">風險（維持）</span></td><td>守住關卡但無催化；華城營收是唯一變數</td><td>12/10前華城11月營收</td></tr>
+</tbody></table>
+<div class="card"><div class="card-title">今日無重大變化的板塊</div><div class="cal-content">重電：訊號與基本面資料均無變化，三檔守住關卡、等11月營收。其餘三板塊訊號雖維持「風險」，內部皆有新資訊：ABF破線補齊、衛星輪動反彈、矽光子營收加速。四板塊連續第二天全數「風險」。</div></div>
+<div class="card"><div class="card-title">📌 明日追蹤清單</div>
+<div class="cal-content">① 輝達10-Q是否於12/9美東如期申報；內容是否提及台灣出貨或出口管制。</div>
+<div class="cal-content">② AVGO FY26 Q4：AI營收、ASIC與光互連指引；盤後股價反應。</div>
+<div class="cal-content">③ FOMC是否升息1碼及點陣圖；10年期殖利率是否站上5%。</div>
+<div class="cal-content">④ 欣興營收公告後今日收盤是否收紅；波若威能否站回401。</div>
+<div class="cal-content">⑤ 華星光、華城、士電、中興電11月營收（12/10前）——華城YoY是否轉正。</div>
+</div>
+<div class="alert-note">⚠️ 資料來源與方法說明：本報產出時間為台北12/9約08:40。台股11檔與美股8檔收盤讀自 _系統/stock_data_20261209.json（08:30:15產出，data_date 2026-12-08，狀態皆confirmed），前一日收讀自 stock_data_20261208.json（12/07收盤），漲跌幅依（昨收−前一日收）÷前一日收自算並與JSON一致。美股指數：自由財經 12/9 06:32；ADR與夜盤：經濟日報 12/9 07:31；輝達10-Q：Motley Fool 12/8、piqmarkets 12/8。台股大盤與法人：經濟日報 12/9 02:39。板塊：鉅亨網 12/8 19:22、經濟日報 12/8 18:40（欣興營收）；旺得富 12/8 10:26（景碩、華通目標價）；CMoney 12/8 09:30、TVBS 12/8 11:36（ABF）；FTNN 12/8 10:43、旺得富 12/8 11:15（衛星）；經濟日報 12/8 21:41（燿華營收）；Yahoo股市公告 12/8（波若威營收）；CMoney 12/8 10:41（光通訊）。AVGO財報日：Broadcom IR（12/9美東）。前三季EPS沿用前報（FTNN 11/22、三立 11/28）；華城明年EPS取自CMoney 11/30；南電2027年EPS取自今周刊 12/2。11月營收：欣興、南電、景碩、昇達科、華通、燿華、波若威已公告；華星光、華城、士電、中興電尚未公告（12/10前），沿用10月。11/23以來淨值（基準11/23收盤；加權36,811.89）、年化與前瞻本益比為本報自算。個股法人籌碼資料因付費牆未列入。本報告不構成投資建議。</div>
+</div>
+</div></body></html>
